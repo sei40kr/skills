@@ -1,6 +1,6 @@
 ---
 name: inspect-model
-description: Inspect a model for the constraints on each field: derived fields, nullability and when it holds, and value constraints including code values. Use when asked what values a model's fields accept.
+description: Inspect a model for the constraints on each field: derived fields, nullability and when it holds, and value constraints including enumerations. Use when asked what values a model's fields accept.
 arguments: [model]
 argument-hint: "[model]"
 ---
@@ -35,7 +35,7 @@ Decide each field's nullability from evidence. Record each piece with its locati
 |---|---|---|
 | The field's own declaration: its type, an option type, or a nullable / non-null annotation | as shown | High |
 | Whether the DB column backing the value is `NOT NULL` | as shown | High if `NOT NULL`; Low otherwise, since accepting null does not show a null is ever written |
-| A path assigns `null` or leaves the field unset | nullable | High |
+| A path assigns null or leaves the field unset | nullable | High |
 | A path assigns a value, or a validation on it rejects missing input | non-null | Medium; other paths may exist |
 | Code that reads the field checks for null, or dereferences without a check | as shown | Low; it may only reflect that code |
 | A design doc or code comment | as shown | Low; often stale |
@@ -49,12 +49,12 @@ Classify each field from its evidence:
 
 ## Empty strings
 
-Code often uses `""` and `null` interchangeably. For every string field, find whether it can be `""`, and if so, what `""` means there:
+Code often uses empty strings and null interchangeably. For every string field, find whether it can be an empty string, and if so, what it means there:
 
-- **Correct value**: `""` is a value of the field, distinct from having no value
-- **Absent**: `""` says the attribute does not exist for this instance. Count it as null for the classification above
+- **Correct value**: the empty string is a value of the field, distinct from having no value
+- **Absent**: the empty string says the attribute does not exist for this instance. Count it as null for the classification above
 
-1. Hypothesize what `""` means from the field's meaning
+1. Hypothesize what the empty string means from the field's meaning
 2. Verify it on the paths that set the field
 3. If they do not settle it, it is a carry-over item
 
@@ -91,16 +91,16 @@ For every input and every value that crosses a boundary, record:
   - trimming or normalization applied before the check
 - **List / repeated items**: min / max number of elements, whether duplicates are allowed, whether order matters
 - **Numbers and dates**: range, digits, format
-- **Codes** (type, status, kind, flag): the set of values. Do not infer it from the values you happen to see in one usage
+- **Enumerations**: a field whose values are limited to a set, such as a type, status, kind, or flag. Do not infer the set from the values you happen to see in one usage
   - each value and its meaning
   - where the set is defined:
     - **Fixed**: constants or literals in code. The set changes only with a code change
     - **Data-driven**: DB master table, properties, external configuration. The set can grow or shrink without a code change
   - how a value outside the set is handled
-  - whether the same code means something else elsewhere
+  - whether the same value means something else elsewhere
 - **Across fields**: a rule that involves several fields
 
-Collect from **every** place that checks the value. When they disagree, record every one with its location; the strictest one that actually rejects input is the effective rule. Do not merge them silently. If the code does not settle where a code's set is defined, it is a carry-over item.
+Collect from **every** place that checks the value. When they disagree, record every one with its location; the strictest one that actually rejects input is the effective rule. Do not merge them silently. If the code does not settle where an enumeration's set is defined, it is a carry-over item.
 
 # Carry-over items
 
