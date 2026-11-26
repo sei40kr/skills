@@ -4,6 +4,14 @@ Agent skills for Claude Code and other agents that read `SKILL.md`.
 
 ## Skills
 
+### [architect](skills/architect)
+
+Review and design application code against hexagonal / onion rules: package-by-feature, leaf and orchestration bounded contexts, gateways, and an anti-corruption layer.
+
+**Depends on:**
+
+- [type-driven-design](#type-driven-design)
+
 ### [creating-notion-page](skills/creating-notion-page)
 
 Create a Notion page in your private space by default, then review it as a first-time reader would.
@@ -81,6 +89,16 @@ Open a GitHub pull request against the right upstream repository: follow its PR 
 
 - `gh` CLI
 - [good-writing](#good-writing)
+
+### [remodel](skills/remodel)
+
+Remodel an existing model: run inspect-model on it, ask you about what the code cannot decide, then implement the new model types.
+
+**Depends on:**
+
+- [inspect-model](#inspect-model)
+- [naming-convention](#naming-convention)
+- [type-driven-design](#type-driven-design)
 
 ### [type-driven-design](skills/type-driven-design)
 
