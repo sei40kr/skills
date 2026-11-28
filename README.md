@@ -12,6 +12,10 @@ Create a Notion page in your private space by default, then review it as a first
 
 - Notion MCP server
 
+### [code-comments](skills/code-comments)
+
+Write no code comments except doc comments in a library, `TODO`/`FIXME`/`PERF`/`HACK`, and background or intent the code cannot show.
+
 ### [commit](skills/commit)
 
 Select hunks, verify the diff that will land, and create a signed commit outside the sandbox — with jj in a jujutsu repository, git otherwise.
