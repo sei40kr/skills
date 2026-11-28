@@ -25,6 +25,7 @@ Select hunks, verify the diff that will land, and create a signed commit outside
 - [git-surgeon](#git-surgeon) (git repositories only)
 - [jj-surgeon](#jj-surgeon) (jj repositories only)
 - [good-writing](#good-writing)
+- [commitlint](#commitlint) (Angular commit messages only)
 
 ### [gen-image](skills/gen-image)
 
@@ -104,6 +105,10 @@ Install these alongside the skills that need them. A skill whose dependency is m
 ### Codex CLI
 
 OpenAI's coding agent CLI. `gen-image` uses its built-in image generation, which needs a ChatGPT login rather than an API key. See [openai/codex](https://github.com/openai/codex).
+
+### commitlint
+
+Lints commit messages. `commit` runs it with the Angular config, so install `@commitlint/cli` and `@commitlint/config-angular`. See [conventional-changelog/commitlint](https://github.com/conventional-changelog/commitlint).
 
 ### git-surgeon
 

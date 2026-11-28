@@ -28,6 +28,7 @@ allowed-tools:
   - Bash(git-surgeon fold:*)
   - Bash(git-surgeon reword:*)
   - Bash(git commit:*)
+  - Bash(commitlint:*)
 ---
 
 Keep unrelated changes out of the commit, and make sure it is signed.
@@ -54,7 +55,7 @@ Select exactly the hunks that belong to the change; whole-file selection is too 
 
 Use the `good-writing` skill. Describe the selected diff, not the request. The reader has no access to the conversation — drop task framing and context that lives only in the prompt.
 
-Follow the repository's own convention when it has one — check CONTRIBUTING, a commitlint config, and the style of recent history. When the repository specifies none, write an Angular conventional commit as described in [references/angular-conventional-commits.md](references/angular-conventional-commits.md).
+Follow the repository's own convention when it has one — check CONTRIBUTING, a commitlint config, and the style of recent history. When the repository specifies none, write an Angular conventional commit as described in [references/angular-conventional-commits.md](references/angular-conventional-commits.md), and lint it with commitlint.
 
 ## 5. Commit outside the sandbox
 

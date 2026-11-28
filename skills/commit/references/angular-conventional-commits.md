@@ -1,20 +1,25 @@
 # Angular conventional commits
 
 ```
-<type>(<scope>)!: <summary>
+<type>(<scope>): <summary>
 
 <body>
 
 <footer>
 ```
 
+Lint the message with commitlint before committing, and fix everything it reports. It enforces the type, casing, header length, and trailing period.
+
+```
+commitlint --extends @commitlint/config-angular <<'EOF'
+<message>
+EOF
+```
+
 ## Header
 
-- `type` is one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - `scope` names the part of the codebase touched (package, module, skill name); omit it when the change is global.
-- `!` before the colon marks a breaking change.
-- `summary` is imperative and lowercase, with no trailing period. Proper nouns are lowercased too.
-- The whole header fits in 100 characters.
+- `summary` is imperative and lowercase. Proper nouns are lowercased too.
 
 ## Body
 
