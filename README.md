@@ -25,7 +25,6 @@ Select hunks, verify the diff that will land, and create a signed commit outside
 - [git-surgeon](#git-surgeon) (git repositories only)
 - [jj-surgeon](#jj-surgeon) (jj repositories only)
 - [good-writing](#good-writing)
-- [review](#review)
 
 ### [gen-image](skills/gen-image)
 
@@ -82,14 +81,6 @@ Open a GitHub pull request against the right upstream repository: follow its PR 
 - `gh` CLI
 - [good-writing](#good-writing)
 
-### [review](skills/review)
-
-Review a diff, commit, or pull request and fix what the review finds. So far the only rule sends code comments through `writing-code-comments`.
-
-**Depends on:**
-
-- [writing-code-comments](#writing-code-comments)
-
 ### [type-driven-design](skills/type-driven-design)
 
 Design types so illegal states are unrepresentable: value types and when to group fields into them, sum types, exhaustive matching, and nullability.
@@ -101,14 +92,6 @@ Design types so illegal states are unrepresentable: value types and when to grou
 ### [write-like-yongju](skills/write-like-yongju)
 
 Write Japanese in your own voice: comments and messages to others, issue and PR bodies, and memos.
-
-**Depends on:**
-
-- [good-writing](#good-writing)
-
-### [writing-code-comments](skills/writing-code-comments)
-
-Write code comments and docstrings that explain why, not what.
 
 **Depends on:**
 

@@ -6,18 +6,18 @@ Commands for each step of the `commit` skill in a git repository.
 
 `git status` (never `-uall`; it can exhaust memory on large repositories), `git diff`, `git diff --staged`, and `git log` for the repository's message style. `git-surgeon hunks` lists every unstaged hunk with its ID (`--staged` for staged ones, `--file <path>` to narrow, `--full` for line numbers).
 
-## 3. Fold into unpushed commits
+## 2. Fold into unpushed commits
 
-`git log @{upstream}..` lists the unpushed commits. To fold into one, stage the related hunks as in step 4, then:
+`git log @{upstream}..` lists the unpushed commits. To fold into one, stage the related hunks as in step 3, then:
 
 ```
 git-surgeon amend <commit>
 git-surgeon reword <commit> -m "<revised full message>"
 ```
 
-`amend` folds the staged changes into `<commit>`; `reword` revises its message. To merge a range of unpushed commits instead, `git-surgeon squash <oldest-commit> -m "<message>"` combines `<oldest-commit>..HEAD` into one. These rewrite and re-sign commits, so the sandbox rule from step 6 applies to them too.
+`amend` folds the staged changes into `<commit>`; `reword` revises its message. To merge a range of unpushed commits instead, `git-surgeon squash <oldest-commit> -m "<message>"` combines `<oldest-commit>..HEAD` into one. These rewrite and re-sign commits, so the sandbox rule from step 5 applies to them too.
 
-## 4. Select hunks and verify
+## 3. Select hunks and verify
 
 Stage by hunk ID from `git-surgeon hunks`:
 
@@ -31,7 +31,7 @@ git-surgeon unstage <hunk-id>...
 
 `git diff --staged` is the diff that will land; check it against the user's intent.
 
-## 6. Commit
+## 5. Commit
 
 `git commit -m "<message>"`, or the amend variant when folding. Pass a multi-line message through a heredoc so its formatting survives the shell:
 
@@ -44,6 +44,6 @@ EOF
 
 A failed pre-commit hook means the commit did not happen. Fix the issue, re-stage, and retry the same command — do not switch to `--amend`, or you will rewrite the previous commit.
 
-## 7. Confirm
+## 6. Confirm
 
 `git status`.

@@ -8,7 +8,7 @@ The working copy is itself a commit, `@`, and every jj command snapshots it firs
 
 `jj status`, `jj diff --git --no-pager`, and `jj-hunk-tool hunks` to list every hunk in `@` with its ID.
 
-## 3. Fold into unpushed commits
+## 2. Fold into unpushed commits
 
 `jj log --no-pager -r '::@- ~ ::remote_bookmarks()'` lists the commits no remote bookmark points at.
 
@@ -20,13 +20,13 @@ jj-hunk-tool squash <hunk-id>... --into <rev> -m "<revised full message>"
 
 Always pass `-m` with the complete, revised message: without it jj either keeps the old description or opens an editor, which hangs the session. When whole files belong, `jj squash --into <rev> -m "<message>" -- <paths>` does the same by path.
 
-## 4. Select hunks and verify
+## 3. Select hunks and verify
 
 Pick the hunk IDs from `jj-hunk-tool hunks`; a line range (`<id>:3-9`) narrows a hunk that mixes related and unrelated lines. `jj-hunk-tool patch <hunk-id>...` prints the diff that will land; check it against the user's intent before committing.
 
 When whole files belong, `jj diff --git --no-pager -- <paths>` is the diff that will land. When everything in `@` belongs, `jj diff --git --no-pager`.
 
-## 6. Commit
+## 5. Commit
 
 The command depends on what was selected:
 
@@ -40,6 +40,6 @@ jj has no commit hooks; `jj fix` stands in for them. After committing, run `jj f
 
 If something unrelated landed anyway, `jj undo` reverts the commit so the selection can be redone.
 
-## 7. Confirm
+## 6. Confirm
 
 `jj status` and `jj show --git --no-pager @-`.

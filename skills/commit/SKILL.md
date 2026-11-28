@@ -42,28 +42,24 @@ Decide from this output alone, not from the presence of `.git`. If it prints a p
 
 Enumerate everything that could land in the commit. If nothing would, say so; never create an empty commit.
 
-## 2. Review before selecting
-
-Run the `review` skill unless the change already went through it this session. Its fixes belong in this commit, so they have to land before anything is selected.
-
-## 3. Fold into unpushed commits
+## 2. Fold into unpushed commits
 
 If the change belongs with a commit that is not pushed yet, fold it into that commit instead of stacking a new one on top — and revisit that commit's message, since the fold may change what it does. Never rewrite pushed history.
 
-## 4. Select hunks and verify
+## 3. Select hunks and verify
 
 Select exactly the hunks that belong to the change; whole-file selection is too coarse when a file mixes related and unrelated hunks. Leave out files that likely hold secrets (`.env`, credentials, tokens) even when they changed; if the user asks for them by name, warn before continuing. Then compare the diff that will land against the user's intent. If anything unrelated crept in, surface it and confirm before continuing.
 
-## 5. Write the message
+## 4. Write the message
 
 Use the `good-writing` skill. Describe the selected diff, not the request. The reader has no access to the conversation — drop task framing and context that lives only in the prompt.
 
 Follow the repository's own convention when it has one — check CONTRIBUTING, a commitlint config, and the style of recent history. When the repository specifies none, write an Angular conventional commit as described in [references/angular-conventional-commits.md](references/angular-conventional-commits.md).
 
-## 6. Commit outside the sandbox
+## 5. Commit outside the sandbox
 
 Run the commit command with `dangerouslyDisableSandbox: true`. Signing needs gpg-agent, which the sandbox blocks — inside it the commit fails or silently lands unsigned.
 
-## 7. Confirm
+## 6. Confirm
 
 Verify the commit landed and the working copy is in the expected state.
