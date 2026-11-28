@@ -1,6 +1,6 @@
 ---
 name: code-comments
-description: Decide whether to write a code comment, and how. Use whenever writing or editing code.
+description: Decide whether to write a code comment, and how. Use whenever coding.
 ---
 
 **Don't write code comments.** The code is the documentation. The cases below are the only exceptions.
