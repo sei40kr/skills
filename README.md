@@ -71,15 +71,6 @@ Name a model's types, fields, and methods, fix bad names, new or existing (roman
 
 **Depends on:** none
 
-### [open-pr](skills/open-pr)
-
-Open a GitHub pull request against the right upstream repository: follow its PR template, run its PR-triggered workflows locally, then open the browser-based creation page with `gh pr create --web`.
-
-**Depends on:**
-
-- `gh` CLI
-- [good-writing](#good-writing)
-
 ### [remodel](skills/remodel)
 
 Remodel an existing model: run inspect-model on it, ask you about what the code cannot decide, then implement the new model types.
