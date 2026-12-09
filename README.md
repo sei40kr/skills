@@ -71,10 +71,6 @@ Name a model's types, fields, and methods, fix bad names, new or existing (roman
 
 **Depends on:** none
 
-### [next-dev](skills/next-dev)
-
-Verify Next.js changes without clobbering a running `next dev` server.
-
 ### [open-pr](skills/open-pr)
 
 Open a GitHub pull request against the right upstream repository: follow its PR template, run its PR-triggered workflows locally, then open the browser-based creation page with `gh pr create --web`.
