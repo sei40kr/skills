@@ -89,14 +89,6 @@ Design types so illegal states are unrepresentable: value types and when to grou
 
 - [naming-convention](#naming-convention)
 
-### [write-like-yongju](skills/write-like-yongju)
-
-Write Japanese in your own voice: comments and messages to others, issue and PR bodies, and memos.
-
-**Depends on:**
-
-- [good-writing](#good-writing)
-
 ## External dependencies
 
 Install these alongside the skills that need them. A skill whose dependency is missing will still load, but the steps that call the dependency won't work.
