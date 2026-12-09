@@ -59,12 +59,6 @@ Interview you about a plan, decision, or idea in rounds, one frontier of questio
 
 **Depends on:** none
 
-### [initializing-web-project](skills/initializing-web-project)
-
-Scaffold a web project on a Nix devshell with Bun, TypeScript, and Biome, plus optional libraries.
-
-**Depends on:** none
-
 ### [inspect-model](skills/inspect-model)
 
 Inspect an existing model for the constraints on each field: derived fields, nullability and when it holds (co-occurrence, mutual exclusion), empty strings, and value constraints, including enumerations and rules across fields.

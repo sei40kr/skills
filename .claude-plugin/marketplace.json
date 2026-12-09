@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "sei40kr-skills",
-      "description": "Personal agent skills for writing, git commits, Notion pages, and web projects.",
+      "description": "Personal agent skills for writing, git commits, and Notion pages.",
       "source": "./"
     }
   ]
