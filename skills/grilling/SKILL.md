@@ -23,7 +23,7 @@ Ask through the tool, up to four questions per call. A larger frontier takes sev
 - `header` names the decision in at most 12 characters.
 - `options` are two to four concrete answers, each with a `description` of what choosing it implies. Your recommendation goes first, with "(Recommended)" after its label. The UI adds "Other" for free text, so an open-ended question still lists the candidates you would weigh.
 - `multiSelect: true` when the answers are not mutually exclusive.
-- `preview` when the options are artifacts to compare: mockups, snippets, configuration.
+- `preview` when the options are artifacts to compare: mockups, snippets, configuration. Previews vanish with the dialog, so also write them into your message before the call.
 
 An "Other" answer is the user's answer, not a rejection of the question.
 
