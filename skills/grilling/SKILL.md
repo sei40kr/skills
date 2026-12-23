@@ -45,7 +45,7 @@ Ask in prose, numbered so the user can answer by number, then wait for the answe
 
 ## Facts are yours, decisions are the user's
 
-When a question needs a fact from the environment (files, tools, docs), look it up or dispatch a sub-agent; never ask the user for what you could find out. Don't block on it: only the questions downstream of a running exploration wait, so ask the rest of the frontier now.
+When a question needs a fact from the environment (files, tools, docs), dispatch a sub-agent with a fresh context window to find it, even when the lookup looks like a single read. In Claude Code, that is an `Explore` agent run in the background. Never ask the user for what you could find out. Don't block on it: only the questions downstream of a running exploration wait, so ask the rest of the frontier now.
 
 Never settle a decision yourself. A session in which you answered your own questions has failed, not finished.
 
