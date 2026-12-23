@@ -51,6 +51,6 @@ Never settle a decision yourself. A session in which you answered your own quest
 
 ## Ending
 
-The session is done when the frontier is empty. Summarize the settled decisions and ask whether the understanding is shared, the same way you asked the rounds. Do not act, write a plan, or start work until the user confirms.
+The session is done when the frontier is empty and every fact is looked up. Summarize the settled decisions and ask whether the understanding is shared, the same way you asked the rounds. Do not act, write a plan, or start work until the user confirms.
 
 If the user asks for one question at a time, ask one per round. If they ask to wrap up, stop and summarize where things stand.
